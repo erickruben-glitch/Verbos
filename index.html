@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrenador de Verbos - Nivel A2</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 15px; width: 100%; max-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+        button { background: #58cc02; color: white; font-weight: bold; cursor: pointer; border: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h3 id="mode-title">Cargando...</h3>
+    <p id="question-text">Preparando verbos...</p>
+    <input type="text" id="user-input" placeholder="Tu respuesta...">
+    <button onclick="checkAnswer()">Comprobar</button>
+    <p id="feedback"></p>
+</div>
+
+<script>
+    // Tu base de datos personalizada
+    const dataset = [
+        {inf: "arise", past: "arose", part: "arisen", esp: "surgir, levantarse"},
+        {inf: "awake", past: "awoke", part: "awoken", esp: "despertarse"},
+        {inf: "be", past: "was/were", part: "been", esp: "ser / estar"},
+        {inf: "bear", past: "bore", part: "borne/born", esp: "soportar, dar a luz"},
+        {inf: "beat", past: "beat", part: "beaten", esp: "golpear"},
+        {inf: "become", past: "became", part: "become", esp: "llegar a ser"},
+        {inf: "begin", past: "began", part: "begun", esp: "empezar"},
+        {inf: "bend", past: "bent", part: "bent", esp: "doblar"},
+        {inf: "bet", past: "bet", part: "bet", esp: "apostar"},
+        {inf: "bind", past: "bound", part: "bound", esp: "atar, encuadernar"},
+        {inf: "bid", past: "bid", part: "bid", esp: "pujar"},
+        {inf: "bite", past: "bit", part: "bitten", esp: "morder"},
+        {inf: "bleed", past: "bled", part: "bled", esp: "sangrar"},
+        {inf: "blow", past: "blew", part: "blown", esp: "soplar"},
+        {inf: "break", past: "broke", part: "broken", esp: "romper"}
+    ];
+
+    let current = {};
+
+    function nextQuestion() {
+        current = dataset[Math.floor(Math.random() * dataset.length)];
+        document.getElementById('mode-title').innerText = "Pasado o Participio";
+        document.getElementById('question-text').innerText = `Infinitivo: ${current.inf.toUpperCase()} (${current.esp})`;
+        document.getElementById('feedback').innerText = "";
+    }
+
+    function checkAnswer() {
+        const user = document.getElementById('user-input').value.toLowerCase();
+        const f = document.getElementById('feedback');
+        if (user === current.past || user === current.part) {
+            f.style.color = "green";
+            f.innerText = "¡Correcto!";
+            setTimeout(nextQuestion, 1000);
+        } else {
+            f.style.color = "red";
+            f.innerText = `Incorrecto. Pasado: ${current.past}, Participio: ${current.part}`;
+        }
+        document.getElementById('user-input').value = "";
+    }
+
+    // Evento seguro: Solo ejecuta cuando el navegador termina de construir el HTML
+    window.addEventListener('DOMContentLoaded', nextQuestion);
+</script>
+
+</body>
+</html>
+
